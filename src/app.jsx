@@ -12,9 +12,9 @@ const PHONE = '+92 344 0167840';
 
 const categories = ['All', 'Facebook', 'Websites', 'Video', 'Automation'];
 const projects = [
-  { title: 'Abrar Hashmi Studios', category: 'Websites', type: 'Website', role: 'Founder & Creator', desc: 'The studio home for Abrar Hashmi — video editing, AI content creation, social media marketing, SEO, web development and virtual assistant support.', link: 'https://abrarhashmi.site', art: 'AHS', img: 'https://i.postimg.cc/YS6bLFPt/309702-8-gbyk.jpg' },
-  { title: 'Abrar Series', category: 'Websites', type: 'Website', role: 'Creator', desc: 'A cinematic series-style portfolio site for Abrar Hashmi Studios.', link: 'https://abrar-series.vercel.app', art: 'SER', img: 'https://i.postimg.cc/W3S8Xvjk/309705-9-d8sn.jpg' },
-  { title: 'AI Cinematic Ads', category: 'Video', type: 'Video', role: 'AI Video Creator', desc: 'AI-directed promotional films — scenes, pacing and sound designed to hold attention to the final frame.', link: '', art: 'ADS', img: 'https://i.postimg.cc/SsVdDhqf/309706-10-iu8s.jpg' },
+  { title: 'Abrar Hashmi Studios', category: 'Websites', type: 'Website', role: 'Founder & Creator', desc: 'The studio home for Abrar Hashmi — video editing, AI content creation, social media marketing, SEO, web development and virtual assistant support.', link: 'https://abrarhashmi.site', art: 'AHS', img: './Asset/img/card-studios.webp' },
+  { title: 'Abrar Series', category: 'Websites', type: 'Website', role: 'Creator', desc: 'A cinematic series-style portfolio site for Abrar Hashmi Studios.', link: 'https://abrar-series.vercel.app', art: 'SER', img: './Asset/img/card-series.webp' },
+  { title: 'AI Cinematic Ads', category: 'Video', type: 'Video', role: 'AI Video Creator', desc: 'AI-directed promotional films — scenes, pacing and sound designed to hold attention to the final frame.', link: '', art: 'ADS', img: './Asset/img/card-ads.webp' },
   { title: 'Storm Hunters', category: 'Facebook', type: 'Facebook Page', role: 'Page by Abrar Hashmi Studios', desc: 'A Facebook page run by Abrar Hashmi Studios.', link: 'https://www.facebook.com/share/17goszk982/', art: 'SH' },
   { title: 'Deep Blue Tales', category: 'Facebook', type: 'Facebook Page', role: 'Page by Abrar Hashmi Studios', desc: 'A Facebook page run by Abrar Hashmi Studios.', link: 'https://www.facebook.com/share/17goszk982/', art: 'DBT' },
   { title: 'Future Arsenal', category: 'Facebook', type: 'Facebook Page', role: 'Page by Abrar Hashmi Studios', desc: 'A Facebook page run by Abrar Hashmi Studios.', link: 'https://www.facebook.com/share/17goszk982/', art: 'FA' },
@@ -31,9 +31,9 @@ const projects = [
 ];
 const featured = projects.slice(0, 3);
 const certificates = [
-  { title: 'Maximize Productivity With AI Tools', org: 'Google', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'W970ANS0QBNW', verify: 'https://coursera.org/verify/W970ANS0QBNW', img: 'https://i.postimg.cc/ZY9QcwCZ/google-certificate.png', logo: './Asset/img/logo-google.svg' },
-  { title: 'Generative AI: Introduction and Applications', org: 'IBM', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'R8HY2BF7LNQ8', verify: 'https://coursera.org/verify/R8HY2BF7LNQ8', img: 'https://i.postimg.cc/rFxP6z11/ibm-certificate.png', logo: './Asset/img/logo-ibm.svg' },
-  { title: 'Design Fundamentals with AI', org: 'Adobe', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'QVZFD4ZUNF40', verify: 'https://coursera.org/verify/QVZFD4ZUNF40', img: 'https://i.postimg.cc/0yCXQ3Hz/adobe-certificate.png', logo: './Asset/img/logo-adobe.svg' },
+  { title: 'Maximize Productivity With AI Tools', org: 'Google', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'W970ANS0QBNW', verify: 'https://coursera.org/verify/W970ANS0QBNW', img: './Asset/img/cert-google.webp', logo: './Asset/img/logo-google.svg' },
+  { title: 'Generative AI: Introduction and Applications', org: 'IBM', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'R8HY2BF7LNQ8', verify: 'https://coursera.org/verify/R8HY2BF7LNQ8', img: './Asset/img/cert-ibm.webp', logo: './Asset/img/logo-ibm.svg' },
+  { title: 'Design Fundamentals with AI', org: 'Adobe', year: '2026', detail: 'Coursera certificate, July 2026.', id: 'QVZFD4ZUNF40', verify: 'https://coursera.org/verify/QVZFD4ZUNF40', img: './Asset/img/cert-adobe.webp', logo: './Asset/img/logo-adobe.svg' },
 ];
 const experiences = [
   { date: '2025 — PRESENT', title: 'AI Video Production Expert', place: 'Abrar Hashmi Studios', text: 'Advanced AI tools for cinematic video production — directed AI footage, scenes, ads and stories.' },
@@ -49,32 +49,32 @@ const processSteps = [
   ['05', 'THE FINAL FRAME', 'Review together, final touches, then a result ready to meet its audience.'],
 ];
 const skillBanners = [
-  { title: 'VIDEO EDITING', img: 'https://i.postimg.cc/CxjT4mrf/309795-18-hpsi.jpg' },
-  { title: 'AI VIDEO GENERATION', img: 'https://i.postimg.cc/KYN664yf/309796-19-l2x5.jpg' },
-  { title: 'CONTENT CREATION', img: 'https://i.postimg.cc/GmRrxSQ6/311969-2-znwe.jpg' },
-  { title: 'PROMPT ENGINEERING', img: 'https://i.postimg.cc/gJ2Cmdz3/309798-21-80nt.jpg' },
-  { title: 'GRAPHIC DESIGNING', img: 'https://i.postimg.cc/MpYwPb3W/311970-3-v0b3.jpg' },
-  { title: 'YOUTUBE AUTOMATION', img: 'https://i.postimg.cc/9QHszymN/309801-23-x9ks.jpg' },
-  { title: 'WEB DEVELOPMENT', img: 'https://i.postimg.cc/dVFvjSBB/1793883282294-1-riom.jpg' },
-  { title: 'SOCIAL MEDIA MARKETING', img: 'https://i.postimg.cc/LX5bGTDX/309803-25-i396.jpg' },
-  { title: 'GUEST POSTING & SEO', img: 'https://i.postimg.cc/KvBxLynj/1793883276770-0-0csz.jpg' },
+  { title: 'VIDEO EDITING', img: './Asset/img/skill-video-editing.webp' },
+  { title: 'AI VIDEO GENERATION', img: './Asset/img/skill-ai-video.webp' },
+  { title: 'CONTENT CREATION', img: './Asset/img/skill-content.webp' },
+  { title: 'PROMPT ENGINEERING', img: './Asset/img/skill-prompt.webp' },
+  { title: 'GRAPHIC DESIGNING', img: './Asset/img/skill-graphic.webp' },
+  { title: 'YOUTUBE AUTOMATION', img: './Asset/img/skill-youtube.webp' },
+  { title: 'WEB DEVELOPMENT', img: './Asset/img/skill-web.webp' },
+  { title: 'SOCIAL MEDIA MARKETING', img: './Asset/img/skill-social.webp' },
+  { title: 'GUEST POSTING & SEO', img: './Asset/img/skill-seo.webp' },
 ];
 const services = ['AI Video Creation', 'Video Editing', 'Graphic Design', 'Website Development', 'YouTube Automation', 'Social Media Marketing', 'Meta Ads Management', 'Guest Posting & SEO'];
 const tools = ['CapCut', 'Alight Motion', 'ElevenLabs', 'Google Flow', 'Sora', 'React', 'Tailwind CSS'];
 const roles = [
-  { title: 'Video Editor', img: 'https://i.postimg.cc/hGPy7rHs/309777-11-cjdn.jpg' },
-  { title: 'Web Developer', img: 'https://i.postimg.cc/jjg86fTN/309778-12-jfez.jpg' },
-  { title: 'Content Creator', img: 'https://i.postimg.cc/sXbwqR1b/309779-13-lrz4.jpg' },
-  { title: 'AI Video Creator', img: 'https://i.postimg.cc/66GHRTms/309780-14-2hq4.jpg' },
-  { title: 'AI Creator & Digital Builder', img: 'https://i.postimg.cc/MK29YxC7/309781-15-sum8.jpg' },
-  { title: 'YouTube Automation Specialist', img: 'https://i.postimg.cc/Dw75t6yS/309782-16-r59n.jpg' },
-  { title: 'Social Media Manager', img: 'https://i.postimg.cc/yNdjNNZw/309783-17-lmnv.jpg' },
+  { title: 'Video Editor', img: './Asset/img/role-video-editor.webp' },
+  { title: 'Web Developer', img: './Asset/img/role-web-developer.webp' },
+  { title: 'Content Creator', img: './Asset/img/role-content-creator.webp' },
+  { title: 'AI Video Creator', img: './Asset/img/role-ai-video.webp' },
+  { title: 'AI Creator & Digital Builder', img: './Asset/img/role-ai-builder.webp' },
+  { title: 'YouTube Automation Specialist', img: './Asset/img/role-youtube.webp' },
+  { title: 'Social Media Manager', img: './Asset/img/role-social.webp' },
 ];
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
   const C = motion[as];
-  return <C className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.12 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</C>;
+  return <C className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</C>;
 }
 function Magnetic({ children, className = '', href = '#portfolio', ...props }) {
   const enabled = useContext(MotionContext);
@@ -115,7 +115,7 @@ function Hero({ onProject }) {
   return <section id="home" className="hero" ref={ref} data-swarm="Hero">
     <div className="hero-top"><span><span className="role">AI CONTENT CREATOR<br /></span><span className="muted">VIDEO EDITOR / WEB DEVELOPER</span></span><span className="avail"><i />AVAILABLE FOR COLLABORATION</span></div>
     <motion.div className="hero-word display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="https://i.postimg.cc/NjdYBPP0/abrar-portrait-new.png" alt="Abrar Hashmi, transparent cut-out portrait in a black suit and white shirt, wearing glasses with his arms crossed" width="1280" height="1707" fetchPriority="high" /></motion.div>
+    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/abrar-portrait-new.webp" alt="Abrar Hashmi, transparent cut-out portrait in a black suit and white shirt, wearing glasses with his arms crossed" width="1280" height="1707" fetchPriority="high" /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
       <p className="hand">Hello, I&rsquo;m</p><h1 className="display">ABRAR<br />HASHMI<span>.</span></h1>
       <p className="hero-role">AI CONTENT CREATOR &amp;<br />VIDEO EDITOR</p>
@@ -137,7 +137,7 @@ function Hero({ onProject }) {
 }
 function Card({ project, index, onOpen }) {
   const enabled = useContext(MotionContext);
-  return <motion.article className="card" layout initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.08 }} transition={{ duration: enabled ? 0.6 : 0, delay: (index % 3) * 0.06, ease: EASE }} exit={{ opacity: 0, scale: 0.96 }}>
+  return <motion.article className="card" layout initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: enabled ? 0.6 : 0, delay: (index % 3) * 0.06, ease: EASE }} exit={{ opacity: 0, scale: 0.96 }}>
     <button className="card-open" onClick={() => onOpen(project)} aria-label={`View ${project.title}`}>
       <span className="card-art">{project.img ? <><img className="card-img" src={project.img} alt="" loading="lazy" /><span className="card-shade" /><span className="tag">{project.role}</span></> : <><span className="big display">{project.art}</span><span className="tag">{project.role}</span></>}</span>
       <span className="card-type">{project.type.toUpperCase()}</span>
@@ -254,7 +254,7 @@ function Contact({ onProject }) {
         <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Phone /><span><small>PHONE / WHATSAPP</small>{PHONE}</span><ArrowUpRight size={16} /></a>
         <div><MapPin /><span><small>BASED IN</small>Pakistan · Lahore, Punjab</span></div>
       </Reveal>
-      <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="https://i.postimg.cc/NjdYBPP0/abrar-portrait-new.png" alt="Abrar Hashmi" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
+      <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="./Asset/img/abrar-portrait-new.webp" alt="Abrar Hashmi" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
     </div>
     <Reveal><details className="brief"><summary>Tell me about your project <Plus size={19} /></summary><form onSubmit={send}><label>Your name<input name="name" required placeholder="Your name or brand" autoComplete="name" maxLength="100" /></label><label>Project type<select name="type"><option>Video Editing</option><option>AI Video Creation</option><option>YouTube Automation</option><option>Website Development</option><option>Graphic Design</option><option>Social Media Marketing</option><option>Meta Ads Management</option><option>Guest Posting &amp; SEO</option><option>Other collaboration</option></select></label><label className="full">About the project<textarea name="message" required rows="3" placeholder="Tell me the idea, what you need, and the rough timeline…" maxLength="3000" /></label><button className="solid-btn" type="submit">Continue to WhatsApp <ArrowUpRight size={18} /></button><p className="form-note" role="status">{sent ? 'Draft message ready in WhatsApp. Press Send there to start the conversation.' : 'Your brief will open as a draft message in WhatsApp.'}</p></form></details></Reveal>
   </section>;
