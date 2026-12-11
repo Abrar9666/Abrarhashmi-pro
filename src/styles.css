@@ -353,3 +353,196 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
    a scroll animation tries to reveal it; the swarm removes this
    attribute only when its own cursor drags the frame in. */
 body.swarm-building [data-swarm-hidden]{opacity:0 !important;transform:translate(-180px,110px) scale(.92) !important;pointer-events:none}
+
+/* ============================================================
+   PROFESSIONAL BLACK GLASSMORPHISM (Dec 2026)
+   Black theme unchanged (#090909 / #f2efeb / #e32b3c).
+   Visual glass layer only — no content/layout/logic change.
+   Images stay fully clear: glass frames AROUND pictures,
+   never a blur overlay on a picture itself.
+   ============================================================ */
+:root{
+  --glass-bg:rgba(255,255,255,.045);
+  --glass-bg-strong:rgba(18,16,16,.58);
+  --glass-border:rgba(255,255,255,.11);
+  --glass-border-bright:rgba(255,255,255,.22);
+  --glass-blur:blur(16px) saturate(145%);
+  --glass-shadow:0 18px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);
+  --glass-shadow-hover:0 24px 56px rgba(0,0,0,.55),0 0 0 1px rgba(227,43,60,.18),inset 0 1px 0 rgba(255,255,255,.13);
+}
+/* Ambient depth behind the glass — very subtle dark/crimson only */
+body{
+  background:
+    radial-gradient(1100px 620px at 88% -6%,rgba(227,43,60,.085),transparent 62%),
+    radial-gradient(900px 560px at -8% 34%,rgba(227,43,60,.045),transparent 60%),
+    radial-gradient(1000px 640px at 78% 78%,rgba(242,239,235,.028),transparent 62%),
+    radial-gradient(760px 480px at 12% 96%,rgba(227,43,60,.05),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+.recognition{background:linear-gradient(115deg,rgba(27,13,16,.55),rgba(10,9,9,.25) 55%)}
+.process-sec{background:rgba(12,10,10,.42)}
+
+/* Shared glass surface */
+.site-header,.mobile-nav,.hero-intro,.hero-side,.hero-bottom,.toolbar,.card,.step,.panel,
+.skill-item,.cert-card,.role-item,.exp,.side-panel,.contact-links a,.contact-links div,
+.brief,.dialog,.swarm-bar,.empty,.cert-row{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+
+/* Header + mobile menu */
+.site-header{background:rgba(11,10,10,.58);border-left:0;border-right:0;border-top:0;border-bottom:1px solid var(--glass-border);box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.nav a{padding:0 4px;border-radius:999px;transition:color .25s,background .25s}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.06)}
+.icon-btn{border:1px solid var(--glass-border);border-radius:12px;background:rgba(255,255,255,.04);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:background .25s,border-color .25s}
+.icon-btn:hover{background:rgba(255,255,255,.09);border-color:var(--glass-border-bright)}
+.mobile-nav{background:rgba(13,11,11,.72);border-left:0;border-right:0;border-top:0;border-bottom:1px solid var(--glass-border);border-radius:0 0 20px 20px}
+.mobile-nav a{border-bottom:1px solid rgba(255,255,255,.07)}
+
+/* Hero — glass panels/chips around the approved portrait + lettering */
+.hero-intro{border-radius:22px;padding:24px 24px 22px}
+.hero-side{border-radius:22px;padding:22px 20px 14px}
+.hero-top .avail{background:rgba(13,11,11,.5);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:999px;padding:7px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.manifesto .dot{background:rgba(227,43,60,.08);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.stat{border-bottom:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 14px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .25s,background .25s}
+.stat:hover{border-color:rgba(227,43,60,.4);background:rgba(255,255,255,.065)}
+.hero-bottom{left:var(--gutter);right:var(--gutter);bottom:14px;height:56px;border-radius:16px;padding:0 18px;background:rgba(13,11,11,.52)}
+.play-ring{background:rgba(255,255,255,.05);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+
+/* Buttons — crimson glass, glow kept sparing */
+.cta,.solid-btn,.swarm-btn{background:linear-gradient(160deg,rgba(255,84,98,.92),rgba(196,24,42,.94) 55%,rgba(150,12,28,.96));border:1px solid rgba(255,255,255,.22);border-radius:13px;box-shadow:0 14px 32px rgba(227,43,60,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:background .25s,box-shadow .25s,translate .25s}
+.cta:hover,.solid-btn:hover,.swarm-btn:hover{background:linear-gradient(160deg,rgba(255,96,110,.96),rgba(208,30,48,.97) 55%,rgba(160,14,30,.98));box-shadow:0 18px 40px rgba(227,43,60,.36),inset 0 1px 0 rgba(255,255,255,.4);translate:0 -2px}
+.outline-btn{border:1px solid var(--glass-border);border-radius:12px;background:rgba(255,255,255,.04);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .25s,border-color .25s,box-shadow .25s}
+.outline-btn:hover{background:rgba(227,43,60,.12);border-color:rgba(227,43,60,.55);box-shadow:0 12px 28px rgba(227,43,60,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* Selected Work — toolbar, filters, search, cards */
+.toolbar{border-radius:16px;padding:4px 18px}
+.filters button{padding:0 13px;border-radius:999px;transition:color .25s,background .25s}
+.filters button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.filters button.sel{background:rgba(227,43,60,.13);box-shadow:inset 0 0 0 1px rgba(227,43,60,.35)}
+.filter-line{left:13px;right:13px;bottom:7px;border-radius:2px}
+.search{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:2px 8px 2px 15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .25s,background .25s}
+.search:focus-within{border-color:rgba(227,43,60,.55);background:rgba(255,255,255,.06)}
+.card{border-radius:18px;padding:12px 12px 4px;transition:border-color .3s,box-shadow .3s,translate .3s}
+.card:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover);translate:0 -4px}
+.card-open{border:1px solid rgba(255,255,255,.09);border-radius:13px}
+.card-cap{border-bottom:0}
+.card-type{background:rgba(10,9,9,.58);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px}
+.card-hover{background:rgba(10,9,9,.5);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);border-color:rgba(255,255,255,.4)}
+.empty{border-radius:18px}
+
+/* Process steps */
+.step{border-top:0;border-radius:16px;padding:18px 20px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s,translate .3s}
+.step:last-child{border-bottom:1px solid var(--glass-border)}
+.step:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover);translate:0 -3px}
+
+/* About panels, tags, quote */
+.studio{border-top:0;gap:18px}
+.panel{border-radius:20px;padding:28px;transition:border-color .3s,box-shadow .3s}
+.panel+.panel{border-left:1px solid var(--glass-border);padding-left:28px}
+.panel:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover)}
+.tags span{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.quote{background:linear-gradient(150deg,rgba(168,18,34,.62),rgba(66,8,15,.72));border:1px solid rgba(255,255,255,.16)}
+.edu{border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* Skills — glass frame, banner picture stays clear */
+.skill-item{border-radius:16px;padding:8px;transition:border-color .3s,box-shadow .3s,translate .3s}
+.skill-item:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover);translate:0 -3px}
+.skill-strip{border-radius:10px}
+
+/* Recognition — glass cert cards/tabs/badge, certificate picture clear */
+.cert-card{background:var(--glass-bg-strong);border-radius:18px;transition:filter .3s,border-color .3s,box-shadow .3s}
+.cert-card:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover)}
+.cert-meta{background:rgba(255,255,255,.03)}
+.cert-badge{background:rgba(10,9,9,.58);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);border:1px solid rgba(227,43,60,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.cert-tabs button{background:rgba(255,255,255,.045);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background .25s,border-color .25s,box-shadow .25s}
+.cert-tabs button:hover{border-color:var(--glass-border-bright);background:rgba(255,255,255,.08)}
+.cert-tabs button.sel{background:linear-gradient(160deg,rgba(255,84,98,.92),rgba(178,18,36,.95));border-color:rgba(255,255,255,.25);box-shadow:0 12px 28px rgba(227,43,60,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.cert-row{border-top:0;border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.cert-row:last-child{border-bottom:1px solid var(--glass-border)}
+
+/* Roles — glass item, photo clear */
+.role-item{border-radius:14px}
+.role-item span{background:rgba(255,255,255,.03)}
+
+/* Journey */
+.exp{border-top:0;border-radius:16px;padding:2px 20px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s}
+.exp:last-child{border-bottom:1px solid var(--glass-border)}
+.exp:hover{border-color:var(--glass-border-bright);box-shadow:var(--glass-shadow-hover)}
+.side-panel{border:1px solid var(--glass-border);border-radius:20px;padding:24px 26px;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow)}
+.side-panel li{border-top:1px solid rgba(255,255,255,.08)}
+
+/* Contact — glass rows, reel frame, brief form */
+.contact-links a,.contact-links div{border-bottom:0;border-radius:14px;padding:13px 16px;margin-bottom:10px;transition:border-color .25s,background .25s,translate .25s}
+.contact-links a:hover{border-color:rgba(227,43,60,.45);background:rgba(255,255,255,.065);translate:0 -2px}
+.contact-links svg:first-child{background:rgba(227,43,60,.08)}
+.round-arrow{background:rgba(255,255,255,.04);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.reel-box{border:1px solid var(--glass-border);border-radius:16px;box-shadow:var(--glass-shadow)}
+.brief{border-top:0;border-radius:20px;padding:4px 24px 10px;margin-top:38px}
+.brief input,.brief select,.brief textarea{background:rgba(255,255,255,.04);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.11);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .25s,background .25s}
+.brief input:focus,.brief select:focus,.brief textarea:focus{border-color:rgba(227,43,60,.6);background:rgba(255,255,255,.065);outline:none}
+.brief select option{background:#141212;color:var(--ink)}
+
+/* Footer */
+.footer{background:rgba(11,10,10,.55);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-top:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.footer .socials a{border:1px solid transparent;border-radius:12px;transition:background .25s,border-color .25s}
+.footer .socials a:hover{background:rgba(255,255,255,.06);border-color:var(--glass-border)}
+
+/* Project dialog */
+.backdrop{background:rgba(4,3,3,.62);-webkit-backdrop-filter:blur(8px) saturate(130%);backdrop-filter:blur(8px) saturate(130%)}
+.dialog{background:rgba(17,15,15,.74);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid var(--glass-border-bright);border-radius:22px;box-shadow:0 34px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+.dialog-head{border-bottom:1px solid rgba(255,255,255,.09)}
+
+/* Swarm status bar — same place/size/one line, glass version */
+.swarm-bar{background:rgba(15,12,12,.62);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);border:1px solid rgba(227,43,60,.6);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+
+/* Fallbacks: no backdrop-filter support / reduced transparency */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-header,.mobile-nav,.hero-intro,.hero-side,.hero-bottom,.toolbar,.card,.step,.panel,
+  .skill-item,.cert-card,.role-item,.exp,.side-panel,.contact-links a,.contact-links div,
+  .brief,.dialog,.swarm-bar,.empty,.footer{background:rgba(20,17,17,.94)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .site-header,.mobile-nav,.hero-intro,.hero-side,.hero-bottom,.toolbar,.card,.step,.panel,
+  .skill-item,.cert-card,.role-item,.exp,.side-panel,.contact-links a,.contact-links div,
+  .brief,.dialog,.swarm-bar,.empty,.footer{background:rgba(18,15,15,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Mobile glass tuning — hero layout positions unchanged */
+@media(max-width:800px){
+  .panel+.panel{border-left:1px solid var(--glass-border);padding-left:28px}
+  .side-panel{border-left:1px solid var(--glass-border);padding:24px 26px}
+}
+@media(max-width:600px){
+  .hero-intro{padding:18px 18px 16px;border-radius:18px}
+  .hero-side{padding:12px 8px 6px;border-radius:16px}
+  .stat{padding:8px 8px;margin-bottom:8px;border-radius:11px}
+  .hero-bottom{left:14px;right:14px;bottom:12px;padding:0 14px}
+  .toolbar{padding:10px 14px}
+  .card{padding:9px 9px 2px;border-radius:15px}
+  .panel{padding:22px}
+  .panel+.panel{padding-left:22px}
+  .brief{padding:4px 16px 10px}
+  .exp{padding:2px 14px}
+  .dialog{border-radius:18px}
+}
+
+/* Glass fixes: full border on step/exp/brief; mobile stat chips fit */
+.step,.exp,.brief{border-top:1px solid var(--glass-border)}
+@media(max-width:600px){
+  .hero-side{width:78px;right:10px;padding:10px 7px 4px}
+  .stat{padding:7px 7px}
+  .stat .num{font-size:32px}
+  .stat p{font-size:8px;overflow-wrap:anywhere}
+  .cv-link{font-size:8px;gap:5px}
+  .cv-link span{overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+  .toolbar>*{min-width:0;max-width:100%}
+  .filters{max-width:100%}
+  .search{max-width:100%}
+  .stat .num{min-width:0}
+}
