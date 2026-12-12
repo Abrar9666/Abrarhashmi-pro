@@ -254,7 +254,7 @@ function Contact({ onProject }) {
         <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrar_xplore</span><ArrowUpRight size={16} /></a>
         <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer"><Youtube /><span><small>YOUTUBE</small>@toxic_hashmi_editx</span><ArrowUpRight size={16} /></a>
         <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer"><Linkedin /><span><small>LINKEDIN</small>Abrar Hashmi Studios</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.facebook.com/share/17goszk982/" target="_blank" rel="noopener noreferrer"><Facebook /><span><small>FACEBOOK</small>Abrar Hashmi</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.facebook.com/share/1FESNmmi7U/" target="_blank" rel="noopener noreferrer"><Facebook /><span><small>FACEBOOK</small>Abrar Hashmi</span><ArrowUpRight size={16} /></a>
         <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer"><Ghost /><span><small>SNAPCHAT</small>@abrarhashmi.me</span><ArrowUpRight size={16} /></a>
         <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer"><Aperture /><span><small>ADOBE STOCK</small>Hashmi Motion Studio</span><ArrowUpRight size={16} /></a>
         <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer"><ShoppingBag /><span><small>ETSY STORE</small>Avora Digital</span><ArrowUpRight size={16} /></a>
@@ -698,7 +698,7 @@ function App() {
           <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrar_xplore"><Instagram size={17} /></a>
           <a href="https://github.com/Abrar9666" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17} /></a>
           <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
-          <a href="https://www.facebook.com/share/17goszk982/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={17} /></a>
+          <a href="https://www.facebook.com/share/1FESNmmi7U/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={17} /></a>
           <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer" aria-label="Snapchat @abrarhashmi.me"><Ghost size={17} /></a>
           <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Adobe Stock — Hashmi Motion Studio"><Aperture size={17} /></a>
           <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer" aria-label="Etsy — Avora Digital"><ShoppingBag size={17} /></a>
