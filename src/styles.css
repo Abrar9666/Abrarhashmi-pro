@@ -714,3 +714,24 @@ body{
   .hero-intro{top:462px;bottom:auto}
   .hero-side{top:464px;bottom:auto}
 }
+
+/* ============================================================
+   MOBILE HERO GAP FIX 2 (12 Dec 2026, Abrar: "abhi bhi gap ha")
+   Previous fix left a 12px rect gap (17px @360) and the CSS
+   had no cache-busting, so phones could keep the old sheet.
+   Alpha check: cut-out has NO bottom transparent padding
+   (alpha rows run to the last row), so visual gap = rect gap.
+   Card now sits ~2px below the visible suit bottom at every
+   mobile width: <=600 displayed portrait bottom is constant
+   (414px rel. hero); <=370 it is width-limited, so the card
+   top tracks it with calc(). No overlap of the torso.
+   Desktop/tablet unchanged.
+   ============================================================ */
+@media(max-width:600px){
+  .hero-intro{top:416px;bottom:auto}
+  .hero-side{top:440px;bottom:auto}
+}
+@media(max-width:370px){
+  .hero-intro{top:calc(279.4px + 46.67vw);bottom:auto}
+  .hero-side{top:calc(281.4px + 46.67vw);bottom:auto}
+}
