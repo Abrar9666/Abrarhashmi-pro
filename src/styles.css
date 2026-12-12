@@ -594,3 +594,81 @@ body{
 @media(max-width:370px){.hero-portrait{height:48%;bottom:500px}}
 @media(max-width:600px){.hero-side{bottom:248px}}
 @media(max-width:370px){.hero-side{bottom:228px}}
+
+/* ============================================================
+   HERO REFINEMENT 2 (12 Dec 2026, Abrar's order)
+   1) Premium gradient INSIDE the PORTFOLIO letters only.
+      The line/bar below stays removed (41e3833e): word::after
+      none, hero border 0, bottom bar transparent, background
+      plain black + very light red radial.
+   2) Cut-out fully uncovered at every width: ABRAR intro card,
+      stats card and AVAILABLE pill clear of the portrait
+      (desktop, tablet/narrow ~886px, mobile 390px).
+   ============================================================ */
+.hero-word{
+  background:linear-gradient(180deg,#ff6a76 0%,#f53347 26%,#d81b31 52%,#a11224 76%,#660b18 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+/* 1101-1400: portrait height tracks width so intro card clears it */
+@media(min-width:1101px) and (max-width:1400px){
+  .hero-portrait{height:min(83%,49vw)}
+}
+/* Tablet / narrow: narrower intro card, portrait shifted right
+   into the free centre space between intro and stats cards */
+@media(max-width:1100px){
+  .hero-intro{width:27%;padding:20px 18px 18px}
+  .hero-intro h1{font-size:clamp(42px,5vw,58px)}
+  .hero-portrait{left:7%;height:68%}
+}
+@media(max-width:900px){.hero-portrait{height:64%;left:8%}}
+@media(max-width:800px){.hero-portrait{height:58%}}
+@media(max-width:700px){.hero-portrait{height:54%}}
+@media(max-width:650px){.hero-portrait{height:50%}}
+/* Mobile: portrait lower + smaller so hair clears the AVAILABLE
+   pill and torso clears the ABRAR intro card; cards moved down */
+@media(max-width:600px){
+  .hero-portrait{left:0;height:34%;bottom:470px}
+  .hero-intro{bottom:55px;padding:16px 16px 14px}
+  .hero-intro h1{font-size:54px}
+  .hero-side{bottom:140px}
+}
+@media(max-width:370px){
+  .hero-portrait{height:34%;bottom:490px}
+  .hero-intro{bottom:45px}
+  .hero-intro h1{font-size:48px}
+  .hero-side{bottom:140px}
+}
+
+/* Desktop: both cards down + compact so PORTFOLIO lettering is
+   not pressed under them; portrait capped clear of intro card */
+@media(min-width:1101px){
+  .hero{height:clamp(860px,calc(100svh - 68px),1040px)}
+  .hero-word{top:60px;font-size:clamp(130px,min(22vw,36vh),400px)}
+  .hero-portrait{height:min(83%,49vw,700px)}
+  .hero-intro,.hero-side{bottom:64px}
+  .hero-intro{padding:20px 22px 18px}
+  .hero-intro .hand{margin-bottom:2px}
+  .hero-intro h1{font-size:clamp(52px,4.4vw,70px)}
+  .hero-role{font-size:clamp(15px,1.4vw,20px);margin:10px 0 12px}
+  .cta{margin-top:14px;padding:12px 16px}
+  .hero-loc{margin-top:12px}
+  .hero-side{padding:18px 18px 10px}
+  .manifesto{margin-bottom:18px}
+  .stat{padding:8px 12px;margin-bottom:8px}
+  .stat .num{font-size:38px}
+  .cv-link{min-height:36px}
+}
+/* Mobile intro full width again (tablet 27% must not apply) */
+@media(max-width:600px){.hero-intro{width:auto}}
+@media(min-width:1101px){
+  .hero-intro .hand{font-size:clamp(30px,2.6vw,42px);line-height:1}
+  .hero-desc{max-width:340px}
+}
+@media(max-width:600px){.hero-intro .hand{font-size:34px;line-height:1}}
+@media(min-width:1101px){
+  .hero-word{top:50px;font-size:clamp(130px,min(22vw,33vh),400px)}
+  .hero-intro .hand{font-size:clamp(30px,2.4vw,38px)}
+}
+@media(max-width:600px){.hero-portrait{bottom:500px}}
+@media(max-width:370px){.hero-portrait{bottom:490px}}
