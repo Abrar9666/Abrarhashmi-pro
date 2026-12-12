@@ -672,3 +672,20 @@ body{
 }
 @media(max-width:600px){.hero-portrait{bottom:500px}}
 @media(max-width:370px){.hero-portrait{bottom:490px}}
+
+/* ============================================================
+   MOBILE HERO TWEAK (12 Dec 2026, Abrar's order)
+   "Mobile view ma cutout thoda portfolio word ke oper aye
+   thoda sa" — mobile only (<=600 / <=370): portrait a little
+   larger + raised so his head/upper body sits a bit more in
+   front of the PORTFOLIO lettering, desktop-like. Hair stays
+   clear of the AVAILABLE pill, torso clear of the ABRAR intro
+   card, cards below PORTFOLIO, gradient letters, no line/bar.
+   Desktop/tablet unchanged.
+   ============================================================ */
+@media(max-width:600px){
+  .hero-portrait{height:37%;bottom:506px}
+}
+@media(max-width:370px){
+  .hero-portrait{height:37%;bottom:505px}
+}
