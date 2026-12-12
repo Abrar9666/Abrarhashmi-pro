@@ -693,3 +693,24 @@ body{
 /* Social links expansion: footer icons wrap on small screens */
 .footer .socials{flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:600px){.footer .socials{justify-content:flex-start}}
+
+/* ============================================================
+   MOBILE HERO GAP FIX (12 Dec 2026, Abrar's order + screenshot)
+   "Ye cutout or neeche wale box ma gap ha wo khatam kro,
+   box ko card ko thoda sa uper kardo" — mobile only.
+   Intro card was bottom-anchored, so the gap under the
+   cut-out varied by phone width (16px @390, 42px @370,
+   57px @430). Anchor intro + stats cards from the top
+   instead: card sits ~12px below the displayed portrait
+   at every mobile width, no overlap/cut of the torso.
+   Portrait over PORTFOLIO, gradient, glass — unchanged.
+   Desktop/tablet unchanged.
+   ============================================================ */
+@media(max-width:600px){
+  .hero-intro{top:426px;bottom:auto}
+  .hero-side{top:450px;bottom:auto}
+}
+@media(max-width:370px){
+  .hero-intro{top:462px;bottom:auto}
+  .hero-side{top:464px;bottom:auto}
+}
