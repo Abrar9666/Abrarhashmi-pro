@@ -322,7 +322,9 @@ function Dialog({ project, onClose }) {
 // v9 cursor colours, in v9 order — colours only, NO names anywhere
 // (the reference video has plain small cursors, nothing written
 // above them).
-const CURSOR_COLORS = ['#ff5d65', '#ffd166', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fbbf24', '#67e8f9', '#f0abfc', '#a3e635', '#fb923c', '#93c5fd', '#fca5a5', '#5eead4', '#d8b4fe', '#fde68a', '#6ee7b7', '#f9a8d4'];
+// 24 cursors (user order 2026-12-12: "cursors thode zyada kar do" —
+// up from v9's 18; same white-arrow shape, same colour family, no names).
+const CURSOR_COLORS = ['#ff5d65', '#ffd166', '#7dd3fc', '#c4b5fd', '#86efac', '#fda4af', '#fbbf24', '#67e8f9', '#f0abfc', '#a3e635', '#fb923c', '#93c5fd', '#fca5a5', '#5eead4', '#d8b4fe', '#fde68a', '#6ee7b7', '#f9a8d4', '#f472b6', '#38bdf8', '#a78bfa', '#4ade80', '#facc15', '#fb7185'];
 const FRAME_SEL = '.card-open, .panel, .step, .exp, .cert-row, .cert-card, .role-item, .skill-item, .hero-portrait, .reel-box';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -369,12 +371,12 @@ function Swarm({ onDone }) {
     // Arc travel (swarm-cursors style): bow upward through a midpoint
     // between where the cursor actually is and its target — 80-120ms
     // hops, no straight-line jumps.
-    const arcMove = async (idx, x, y) => {
+    const arcMove = async (idx, x, y, fast) => {
       const cur = lastPosRef.current[idx] || { x, y };
       const midX = (cur.x + x) / 2 + rnd(-60, 60);
       const midY = Math.min(cur.y, y) - rnd(50, 110);
       moveCursor(idx, midX, midY);
-      await sleep(Math.round(rnd(80, 120)));
+      await sleep(Math.round(fast ? rnd(35, 55) : rnd(80, 120)));
       moveCursor(idx, x, y);
     };
     const run = async () => {
@@ -535,6 +537,12 @@ function Swarm({ onDone }) {
         if (g.frame && !g.frame.dataset.swarmDone) {
           g.frame.dataset.swarmDone = '1';
           const r = g.frame.getBoundingClientRect();
+          // PORTRAIT MOMENT (user order 2026-12-12): placing the cut-out
+          // gets MORE active animation — longer 3-step drag carry,
+          // helpers repositioning mid-drag, stronger colour wash,
+          // slower grayscale-to-colour, elastic settle. Active work
+          // the whole time, never idle standing.
+          const isPortrait = g.frame.classList.contains('hero-portrait');
           // Helpers take the other corners of THIS same frame.
           parkHelpers(helpers, g.frame);
           moveCursor(cIdx, r.left + rnd(-160, 160), r.top + rnd(-90, 90));
@@ -546,21 +554,31 @@ function Swarm({ onDone }) {
           g.frame.classList.add('swarm-drawing', 'swarm-lift');
           g.frame.removeAttribute('data-swarm-hidden');
           g.frame.style.opacity = '1';
-          try { g.frame.animate([{ backgroundColor: CURSOR_COLORS[cIdx] + '55' }, { backgroundColor: 'transparent' }], { duration: 500, easing: 'ease-out' }); } catch {}
-          await sleep(200); if (cancelled || doneRef.current) return;
+          try { g.frame.animate([{ backgroundColor: CURSOR_COLORS[cIdx] + (isPortrait ? '88' : '55') }, { backgroundColor: 'transparent' }], { duration: isPortrait ? 900 : 500, easing: 'ease-out' }); } catch {}
+          await sleep(isPortrait ? 300 : 200); if (cancelled || doneRef.current) return;
           moveCursor(cIdx, (r.left + r.left + 10) / 2 + rnd(-40, 40), Math.min(r.top, r.top + 10) - rnd(40, 80));
+          if (isPortrait) parkHelpers(helpers, g.frame);
           g.frame.style.transform = 'translate(-70px, 35px) scale(.96)';
-          await sleep(300); if (cancelled || doneRef.current) return;
+          await sleep(isPortrait ? 380 : 300); if (cancelled || doneRef.current) return;
+          if (isPortrait) {
+            // Extra carry step: swing the cut-out through a higher arc,
+            // helpers tracking its corners, before the final drop.
+            moveCursor(cIdx, r.left + r.width / 2 + rnd(-50, 50), r.top - rnd(30, 70));
+            helpers.forEach((h, k) => moveCursor(h, k === 0 ? r.right - 40 : r.left + 40, r.top + r.height / 3));
+            g.frame.style.transform = 'translate(-28px, -14px) scale(1.02) rotate(-1.2deg)';
+            await sleep(340); if (cancelled || doneRef.current) return;
+          }
           moveCursor(cIdx, r.left + 10, r.top + 10);
           g.frame.style.transform = '';
-          await sleep(300); if (cancelled || doneRef.current) return;
-          g.frame.querySelectorAll('img, svg').forEach(x => { x.style.opacity = ''; x.style.filter = 'grayscale(1) brightness(.6)'; try { x.animate([{ filter: 'grayscale(1) brightness(.6)' }, { filter: 'grayscale(0) brightness(1)' }], { duration: 650, easing: 'ease-out' }); } catch {} setTimeout(() => { x.style.filter = ''; }, 670); });
-          await sleep(Math.round(hero ? rnd(160, 240) : rnd(300, 450))); if (cancelled || doneRef.current) return;
+          await sleep(isPortrait ? 380 : 300); if (cancelled || doneRef.current) return;
+          g.frame.querySelectorAll('img, svg').forEach(x => { x.style.opacity = ''; x.style.filter = 'grayscale(1) brightness(.6)'; try { x.animate([{ filter: 'grayscale(1) brightness(.6)' }, { filter: 'grayscale(0) brightness(1)' }], { duration: isPortrait ? 950 : 650, easing: 'ease-out' }); } catch {} setTimeout(() => { x.style.filter = ''; }, isPortrait ? 970 : 670); });
+          await sleep(Math.round(isPortrait ? rnd(300, 380) : hero ? rnd(160, 240) : rnd(300, 450))); if (cancelled || doneRef.current) return;
           g.frame.classList.remove('swarm-drawing');
           g.frame.classList.add('swarm-snap');
-          // Clear DROP SNAP: 1.08 -> 0.98 -> 1 over 380ms.
-          try { g.frame.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(0.98)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); } catch {}
-          await sleep(150);
+          // Clear DROP SNAP: 1.08 -> 0.98 -> 1 over 380ms. Portrait
+          // settles elastically: 1.10 -> 0.97 -> 1.02 -> 1 over 520ms.
+          try { g.frame.animate(isPortrait ? [{ transform: 'scale(1.10)' }, { transform: 'scale(0.97)', offset: 0.45 }, { transform: 'scale(1.02)', offset: 0.75 }, { transform: 'scale(1)' }] : [{ transform: 'scale(1.08)' }, { transform: 'scale(0.98)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: isPortrait ? 520 : 380, easing: 'ease-out' }); } catch {}
+          await sleep(isPortrait ? 300 : 150);
           g.frame.classList.remove('swarm-snap', 'swarm-lift');
           g.frame.style.transition = '';
           doneCountRef.current += 1; setStatusCount(g.phase);
@@ -581,9 +599,18 @@ function Swarm({ onDone }) {
           const rot = focusTeam(par);
           const tIdx = rot.lead;
           parkHelpers(rot.helpers, par);
+          // TIMING REBALANCE (user order 2026-12-12): header section
+          // names (Work/About/Recognition/Roles…) were taking the most
+          // time in the whole build — they now type quick/normal.
+          // The PORTFOLIO word gets the opposite: slower letters with
+          // active effects (brightness sweep per letter, lead cursor
+          // tracking the letters, helpers shifting around the word,
+          // letterspacing settle at the end) — busy, never idle.
+          const headerFast = g.phase === 'Header';
+          const isWord = u.text.trim() === 'PORTFOLIO';
           moveCursor(tIdx, r.left + rnd(-120, 120), r.top + rnd(-60, 60));
-          await sleep(Math.round(hero ? rnd(120, 180) : rnd(150, 220))); if (cancelled || doneRef.current) return;
-          await arcMove(tIdx, r.left + 6, r.top + 6); if (cancelled || doneRef.current) return;
+          await sleep(Math.round(headerFast ? rnd(35, 60) : hero ? rnd(120, 180) : rnd(150, 220))); if (cancelled || doneRef.current) return;
+          await arcMove(tIdx, r.left + 6, r.top + 6, headerFast); if (cancelled || doneRef.current) return;
           par.classList.add('swarm-typing');
           const words = u.text.trim().split(/\s+/);
           const letterMode = words.length === 1 && words[0].length >= 5;
@@ -592,10 +619,19 @@ function Swarm({ onDone }) {
             for (let k = 1; k <= w.length; k++) {
               if (cancelled || doneRef.current) return;
               u.node.nodeValue = w.slice(0, k);
-              await sleep(Math.round(hero ? rnd(50, 80) : rnd(45, 70)));
+              if (isWord) {
+                // Lead cursor rides along the letters as they land;
+                // helpers keep repositioning around the word; each
+                // letter lands with a brightness sweep on the gradient.
+                const wr = par.getBoundingClientRect();
+                moveCursor(tIdx, wr.left + (wr.width * k) / w.length, wr.top + wr.height * 0.55);
+                rot.helpers.forEach((h, hi) => moveCursor(h, hi === 0 ? wr.left + (wr.width * k) / w.length - 60 : wr.right - (wr.width * k) / w.length + 60, hi === 0 ? wr.top + 18 : wr.bottom - 18));
+                try { par.animate([{ filter: 'brightness(1.5)' }, { filter: 'brightness(1)' }], { duration: 340, easing: 'ease-out' }); } catch {}
+              }
+              await sleep(Math.round(isWord ? rnd(105, 140) : headerFast ? rnd(16, 26) : hero ? rnd(50, 80) : rnd(45, 70)));
             }
           } else {
-            const wordMs = hero ? [60, 90] : (words.length > 10 ? [80, 120] : [70, 110]);
+            const wordMs = headerFast ? [30, 45] : hero ? [60, 90] : (words.length > 10 ? [80, 120] : [70, 110]);
             const chunk = words.length > 10 ? 3 : 1;
             for (let k = chunk; k <= words.length; k += chunk) {
               if (cancelled || doneRef.current) return;
@@ -605,9 +641,16 @@ function Swarm({ onDone }) {
           }
           u.node.nodeValue = u.text;
           par.classList.remove('swarm-typing');
-          try { par.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); } catch {}
+          if (isWord) {
+            // Final settle: letterspacing stretches then locks, with a
+            // colour wash + brightness sweep across the gradient.
+            try { par.animate([{ letterSpacing: '0.045em', filter: 'brightness(1.35)', backgroundColor: 'rgba(227,43,60,.14)' }, { letterSpacing: '-0.02em', filter: 'brightness(1)', backgroundColor: 'transparent' }], { duration: 680, easing: 'cubic-bezier(.22,1,.36,1)' }); } catch {}
+            await sleep(420); if (cancelled || doneRef.current) return;
+          } else {
+            try { par.animate([{ transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); } catch {}
+          }
           doneCountRef.current += 1; setStatusCount(g.phase);
-          await sleep(Math.round(hero ? rnd(60, 90) : rnd(80, 130)));
+          await sleep(Math.round(headerFast ? rnd(20, 35) : hero ? rnd(60, 90) : rnd(80, 130)));
         }
       };
       // PARALLEL run (v9): sections in order, but WITHIN each section
