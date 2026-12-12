@@ -247,23 +247,27 @@ function Contact({ onProject }) {
   return <section id="contact" className="wrap" data-swarm="Contact">
     <div className="contact-grid">
       <Reveal><span className="eyebrow muted">04 / Your Next Story</span><h2 className="display">LET&rsquo;S WORK<br />TOGETHER<span className="accent">.</span></h2><p>Have a story you want to bring to life?<br />Let&rsquo;s make something worth watching.</p><Magnetic href={WHATSAPP} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21} /></span>START A CONVERSATION</Magnetic></Reveal>
-      <Reveal delay={0.1} className="contact-links">
-        <a href={`mailto:${EMAIL}`}><Mail /><span><small>EMAIL</small>{EMAIL}</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmi_era</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmiii</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrar_xplore</span><ArrowUpRight size={16} /></a>
-        <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer"><Youtube /><span><small>YOUTUBE</small>@toxic_hashmi_editx</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer"><Linkedin /><span><small>LINKEDIN</small>Abrar Hashmi Studios</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.facebook.com/share/1FESNmmi7U/" target="_blank" rel="noopener noreferrer"><Facebook /><span><small>FACEBOOK</small>Abrar Hashmi</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer"><Ghost /><span><small>SNAPCHAT</small>@abrarhashmi.me</span><ArrowUpRight size={16} /></a>
-        <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer"><Aperture /><span><small>ADOBE STOCK</small>Hashmi Motion Studio</span><ArrowUpRight size={16} /></a>
-        <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer"><ShoppingBag /><span><small>ETSY STORE</small>Avora Digital</span><ArrowUpRight size={16} /></a>
-        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Phone /><span><small>PHONE / WHATSAPP</small>{PHONE}</span><ArrowUpRight size={16} /></a>
-        <a href="https://wa.me/447401577317" target="_blank" rel="noopener noreferrer"><Phone /><span><small>WHATSAPP (UK)</small>+44 7401 577317</span><ArrowUpRight size={16} /></a>
-        <div><MapPin /><span><small>BASED IN</small>Pakistan · Lahore, Punjab</span></div>
-      </Reveal>
       <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="./Asset/img/abrar-portrait-final.webp" alt="Abrar Hashmi" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
     </div>
+    <Reveal delay={0.1} className="social-section">
+      <div className="social-head"><span className="eyebrow muted">Socials &amp; Stores</span><h3 className="display">FIND ME EVERYWHERE<span className="accent">.</span></h3></div>
+      <div className="contact-links social-grid">
+      <a href={`mailto:${EMAIL}`}><Mail /><span><small>EMAIL</small>{EMAIL}</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmi_era</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmiii</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrar_xplore</span><ArrowUpRight size={16} /></a>
+      <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer"><Youtube /><span><small>YOUTUBE</small>@toxic_hashmi_editx</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer"><Linkedin /><span><small>LINKEDIN</small>Abrar Hashmi Studios</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.facebook.com/share/1FESNmmi7U/" target="_blank" rel="noopener noreferrer"><Facebook /><span><small>FACEBOOK</small>Abrar Hashmi</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer"><Ghost /><span><small>SNAPCHAT</small>@abrarhashmi.me</span><ArrowUpRight size={16} /></a>
+      <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer"><Aperture /><span><small>ADOBE STOCK</small>Hashmi Motion Studio</span><ArrowUpRight size={16} /></a>
+      <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer"><ShoppingBag /><span><small>ETSY STORE</small>Avora Digital</span><ArrowUpRight size={16} /></a>
+      <a href="https://github.com/Abrar9666" target="_blank" rel="noopener noreferrer"><Github /><span><small>GITHUB</small>Abrar9666</span><ArrowUpRight size={16} /></a>
+      <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Phone /><span><small>PHONE / WHATSAPP</small>{PHONE}</span><ArrowUpRight size={16} /></a>
+      <a href="https://wa.me/447401577317" target="_blank" rel="noopener noreferrer"><Phone /><span><small>WHATSAPP (UK)</small>+44 7401 577317</span><ArrowUpRight size={16} /></a>
+      <div><MapPin /><span><small>BASED IN</small>Pakistan · Lahore, Punjab</span></div>
+      </div>
+    </Reveal>
     <Reveal><details className="brief"><summary>Tell me about your project <Plus size={19} /></summary><form onSubmit={send}><label>Your name<input name="name" required placeholder="Your name or brand" autoComplete="name" maxLength="100" /></label><label>Project type<select name="type"><option>Video Editing</option><option>AI Video Creation</option><option>YouTube Automation</option><option>Website Development</option><option>Graphic Design</option><option>Social Media Marketing</option><option>Meta Ads Management</option><option>Guest Posting &amp; SEO</option><option>Other collaboration</option></select></label><label className="full">About the project<textarea name="message" required rows="3" placeholder="Tell me the idea, what you need, and the rough timeline…" maxLength="3000" /></label><button className="solid-btn" type="submit">Continue to WhatsApp <ArrowUpRight size={18} /></button><p className="form-note" role="status">{sent ? 'Draft message ready in WhatsApp. Press Send there to start the conversation.' : 'Your brief will open as a draft message in WhatsApp.'}</p></form></details></Reveal>
   </section>;
 }

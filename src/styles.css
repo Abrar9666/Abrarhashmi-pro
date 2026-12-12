@@ -735,3 +735,36 @@ body{
   .hero-intro{top:calc(279.4px + 46.67vw);bottom:auto}
   .hero-side{top:calc(281.4px + 46.67vw);bottom:auto}
 }
+
+/* ============================================================
+   SOCIAL LINKS SECTION (12 Dec 2026, Abrar's order)
+   Desktop socials were one long straight list (13 rows, 1 col)
+   + footer icons in one line. Converted Contact list into a
+   full-width horizontal glass grid section: 4 cols x 4 rows
+   desktop, 3 cols small desktop, 2 cols tablet/mobile.
+   All hrefs exact/unchanged; footer icons kept as-is.
+   ============================================================ */
+.contact-grid{grid-template-columns:1.15fr .85fr}
+.social-section{margin-top:58px}
+.social-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.social-head h3{font-size:clamp(30px,3.4vw,52px);line-height:1.05;margin:8px 0 0}
+.social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.social-grid a,.social-grid div{margin-bottom:0;height:100%;min-height:72px}
+.social-grid span{min-width:0;overflow-wrap:anywhere}
+.social-grid a>svg:last-child{margin-left:auto;flex-shrink:0;color:var(--muted)}
+.social-grid a:hover>svg:last-child{color:var(--red)}
+@media(max-width:1100px){
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .reel-card{grid-column:auto}
+  .social-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .contact-grid{grid-template-columns:1fr}
+  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .social-section{margin-top:42px}
+  .social-grid{gap:10px}
+  .social-grid a,.social-grid div{padding:12px;gap:10px;font-size:11px;min-height:66px}
+  .social-grid svg:first-child{width:26px;height:26px;min-width:26px}
+}
