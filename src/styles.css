@@ -689,3 +689,7 @@ body{
 @media(max-width:370px){
   .hero-portrait{height:37%;bottom:505px}
 }
+
+/* Social links expansion: footer icons wrap on small screens */
+.footer .socials{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.footer .socials{justify-content:flex-start}}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, MessageCircle, Ghost, ShoppingBag, Aperture } from 'lucide-react';
 import './styles.css';
 
 const MotionContext = createContext(true);
@@ -250,8 +250,15 @@ function Contact({ onProject }) {
       <Reveal delay={0.1} className="contact-links">
         <a href={`mailto:${EMAIL}`}><Mail /><span><small>EMAIL</small>{EMAIL}</span><ArrowUpRight size={16} /></a>
         <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmi_era</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmiii</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrar_xplore</span><ArrowUpRight size={16} /></a>
         <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer"><Youtube /><span><small>YOUTUBE</small>@toxic_hashmi_editx</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer"><Linkedin /><span><small>LINKEDIN</small>Abrar Hashmi Studios</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer"><Ghost /><span><small>SNAPCHAT</small>@abrarhashmi.me</span><ArrowUpRight size={16} /></a>
+        <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer"><Aperture /><span><small>ADOBE STOCK</small>Hashmi Motion Studio</span><ArrowUpRight size={16} /></a>
+        <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer"><ShoppingBag /><span><small>ETSY STORE</small>Avora Digital</span><ArrowUpRight size={16} /></a>
         <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Phone /><span><small>PHONE / WHATSAPP</small>{PHONE}</span><ArrowUpRight size={16} /></a>
+        <a href="https://wa.me/447401577317" target="_blank" rel="noopener noreferrer"><Phone /><span><small>WHATSAPP (UK)</small>+44 7401 577317</span><ArrowUpRight size={16} /></a>
         <div><MapPin /><span><small>BASED IN</small>Pakistan · Lahore, Punjab</span></div>
       </Reveal>
       <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="./Asset/img/abrar-portrait-final.webp" alt="Abrar Hashmi" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
@@ -685,9 +692,15 @@ function App() {
         <span>© {new Date().getFullYear()} ABRAR HASHMI STUDIOS. EVERY FRAME HAS A PURPOSE.</span>
         <div className="socials">
           <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={17} /></a>
-          <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={17} /></a>
+          <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrarhashmi_era"><Instagram size={17} /></a>
+          <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrarhashmiii"><Instagram size={17} /></a>
+          <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrar_xplore"><Instagram size={17} /></a>
           <a href="https://github.com/Abrar9666" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17} /></a>
           <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
+          <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer" aria-label="Snapchat @abrarhashmi.me"><Ghost size={17} /></a>
+          <a href="https://stock.adobe.com/contributor/213794770/Hashmi%20Motion%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Adobe Stock — Hashmi Motion Studio"><Aperture size={17} /></a>
+          <a href="https://www.etsy.com/shop/AvoraDigitalStore" target="_blank" rel="noopener noreferrer" aria-label="Etsy — Avora Digital"><ShoppingBag size={17} /></a>
+          <a href="https://wa.me/447401577317" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +44 7401 577317"><Phone size={17} /></a>
           <a href="#home" aria-label="Back to top"><ArrowUpRight size={18} /></a>
         </div>
       </footer>
