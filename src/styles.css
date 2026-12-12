@@ -546,3 +546,51 @@ body{
   .search{max-width:100%}
   .stat .num{min-width:0}
 }
+
+/* ============================================================
+   HERO FIX (12 Dec 2026, Abrar's order)
+   1) Cut-out was pressed under the card/bar: intro + stats
+      cards moved down, portrait raised clear of the bottom bar
+      so it shows fully. Mobile intro/stats cards moved down
+      off the portrait's torso.
+   2) Line/bar below PORTFOLIO removed completely: no fade
+      gradient edge under the lettering, no hero border, no
+      glass bottom bar. Behind the cut-out: plain black with
+      only a very light red gradient.
+   Glassmorphism elsewhere unchanged.
+   ============================================================ */
+.hero{
+  border-bottom:0;
+  background:
+    radial-gradient(820px 560px at 50% 42%,rgba(227,43,60,.10),rgba(227,43,60,.035) 46%,transparent 68%),
+    #090909;
+}
+.hero-word::after{display:none}
+.hero-portrait{bottom:58px;height:83%}
+.hero-intro,.hero-side{bottom:72px}
+.hero-bottom{
+  bottom:6px;height:50px;
+  background:transparent;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+@media(max-width:800px){
+  .hero-intro{bottom:92px}
+  .hero-side{bottom:97px}
+}
+@media(max-width:600px){
+  .hero-intro{bottom:100px}
+  .hero-side{bottom:298px}
+  .hero-bottom{bottom:6px}
+}
+@media(max-width:370px){
+  .hero-side{bottom:278px}
+}
+/* Hero fix refinement: restore breakpoint portrait sizing the
+   layer above would otherwise override; clear intro card edge */
+@media(min-width:1101px){.hero-intro{width:27.5%}}
+@media(max-width:1100px){.hero-portrait{height:78%;bottom:62px}}
+@media(max-width:800px){.hero-portrait{height:74%;bottom:62px}}
+@media(max-width:600px){.hero-portrait{height:48%;bottom:520px}}
+@media(max-width:370px){.hero-portrait{height:48%;bottom:500px}}
+@media(max-width:600px){.hero-side{bottom:248px}}
+@media(max-width:370px){.hero-side{bottom:228px}}
