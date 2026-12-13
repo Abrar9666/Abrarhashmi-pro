@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Youtube, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, MessageCircle, Ghost, ShoppingBag, Aperture, Facebook } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, MessageCircle, Ghost, ShoppingBag, Aperture, Facebook } from 'lucide-react';
 import './styles.css';
 
 const MotionContext = createContext(true);
@@ -55,9 +55,9 @@ const skillBanners = [
   { title: 'PROMPT ENGINEERING', img: './Asset/img/skill-prompt.webp' },
   { title: 'GRAPHIC DESIGNING', img: './Asset/img/skill-graphic.webp' },
   { title: 'YOUTUBE AUTOMATION', img: './Asset/img/skill-youtube.webp' },
-  { title: 'WEB DEVELOPMENT', img: './Asset/img/skill-web.webp' },
+  { title: 'WEB DEVELOPMENT', img: './Asset/img/skill-web.webp', w: 1024, h: 254 },
   { title: 'SOCIAL MEDIA MARKETING', img: './Asset/img/skill-social.webp' },
-  { title: 'GUEST POSTING & SEO', img: './Asset/img/skill-seo.webp' },
+  { title: 'GUEST POSTING & SEO', img: './Asset/img/skill-seo.webp', w: 1024, h: 254 },
 ];
 const services = ['AI Video Creation', 'Video Editing', 'Graphic Design', 'Website Development', 'YouTube Automation', 'Social Media Marketing', 'Meta Ads Management', 'Guest Posting & SEO'];
 const tools = ['CapCut', 'Alight Motion', 'ElevenLabs', 'Google Flow', 'Sora', 'React', 'Tailwind CSS'];
@@ -69,6 +69,16 @@ const roles = [
   { title: 'AI Creator & Digital Builder', img: './Asset/img/role-ai-builder.webp' },
   { title: 'YouTube Automation Specialist', img: './Asset/img/role-youtube.webp' },
   { title: 'Social Media Manager', img: './Asset/img/role-social.webp' },
+];
+
+const faqs = [
+  { q: 'Who is Abrar Hashmi?', a: 'Abrar Hashmi (Muhammad Abrar Noor Hashmi) is the Founder of Abrar Hashmi Studios, based in Lahore, Pakistan. He is an AI content creator, video editor, social media manager, web developer and graphic designer working with clients worldwide.' },
+  { q: 'What is Abrar Hashmi known for?', a: 'Abrar Hashmi is known for AI video production, cinematic video editing, YouTube automation systems and responsive portfolio websites. His work combines creative storytelling with repeatable digital production workflows.' },
+  { q: 'What is Abrar Hashmi Studios?', a: 'Abrar Hashmi Studios is the digital studio founded by Abrar Hashmi in Pakistan. It provides AI content creation, video editing, social media marketing, web development and related digital services remotely.' },
+  { q: 'What services does Abrar Hashmi offer?', a: 'Abrar Hashmi offers AI video creation, video editing, graphic design, website development, YouTube automation, social media marketing, Meta Ads management, and guest posting & SEO through Abrar Hashmi Studios.' },
+  { q: 'What skills does Abrar Hashmi have?', a: 'His core skills are video editing, AI video generation, content creation, prompt engineering, graphic designing, YouTube automation, web development, social media marketing, and guest posting & SEO.' },
+  { q: 'Where can I see Abrar Hashmi\'s portfolio and CV?', a: 'This website, abrarhashmi.cv, is Abrar Hashmi\'s official portfolio and CV. Selected work, certificates and his career journey since 2021 are shown on this page, and a CV can be requested on WhatsApp at +92 344 0167840.' },
+  { q: 'How can I contact Abrar Hashmi?', a: 'You can contact Abrar Hashmi by email at abrarnoorhashmi@gmail.com or on WhatsApp at +92 344 0167840 (Pakistan) and +44 7401 577317 (UK). He is based in Lahore, Pakistan and works remotely with clients worldwide.' },
 ];
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
@@ -91,7 +101,7 @@ function Header({ enabled, onToggle, onSwarm }) {
     return () => obs.disconnect();
   }, []);
   useEffect(() => { const k = e => { if (e.key === 'Escape') setOpen(false); }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
-  const links = [['portfolio', 'Work'], ['about', 'About'], ['recognition', 'Recognition'], ['roles', 'Roles'], ['experience', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Work'], ['about', 'About'], ['recognition', 'Recognition'], ['roles', 'Roles'], ['experience', 'Journey'], ['faq', 'FAQ'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Abrar Hashmi, home">ABRAR HASHMI<b>.</b></a>
     <nav className="nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : ''}>{label}</a>)}</nav>
@@ -115,9 +125,9 @@ function Hero({ onProject }) {
   return <section id="home" className="hero" ref={ref} data-swarm="Hero">
     <div className="hero-top"><span><span className="role">AI CONTENT CREATOR<br /></span><span className="muted">VIDEO EDITOR / WEB DEVELOPER</span></span><span className="avail"><i />AVAILABLE FOR COLLABORATION</span></div>
     <motion.div className="hero-word display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/abrar-portrait-final.webp" alt="Abrar Hashmi, transparent cut-out portrait in a black suit and white shirt, wearing glasses with his arms crossed" width="1752" height="2336" fetchPriority="high" /></motion.div>
+    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/abrar-portrait-1100.webp" srcSet="./Asset/img/abrar-portrait-700.webp 700w, ./Asset/img/abrar-portrait-1100.webp 1100w, ./Asset/img/abrar-portrait-final.webp 1752w" sizes="(max-width: 800px) 92vw, 52vw" alt="Abrar Hashmi, transparent cut-out portrait in a black suit and white shirt, wearing glasses with his arms crossed" width="1752" height="2336" fetchPriority="high" /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
-      <p className="hand">Hello, I&rsquo;m</p><h1 className="display">ABRAR<br />HASHMI<span>.</span></h1>
+      <p className="hand">Hello, I&rsquo;m</p><h1 className="display">ABRAR<br />HASHMI<span>.</span><span className="sr-only"> — Founder of Abrar Hashmi Studios, AI Content Creator, Video Editor and Web Developer in Lahore, Pakistan</span></h1>
       <p className="hero-role">AI CONTENT CREATOR &amp;<br />VIDEO EDITOR</p>
       <p className="hero-desc">Ideas into visuals. Stories into experiences.<br />I turn concepts into cinematic content, digital campaigns and responsive websites.</p>
       <Magnetic href="#portfolio" className="cta">See my work <ArrowDown size={17} /></Magnetic>
@@ -139,11 +149,11 @@ function Card({ project, index, onOpen }) {
   const enabled = useContext(MotionContext);
   return <motion.article className="card" layout initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05 }} transition={{ duration: enabled ? 0.6 : 0, delay: (index % 3) * 0.06, ease: EASE }} exit={{ opacity: 0, scale: 0.96 }}>
     <button className="card-open" onClick={() => onOpen(project)} aria-label={`View ${project.title}`}>
-      <span className="card-art">{project.img ? <><img className="card-img" src={project.img} alt="" loading="lazy" /><span className="card-shade" /><span className="tag">{project.role}</span></> : <><span className="big display">{project.art}</span><span className="tag">{project.role}</span></>}</span>
+      <span className="card-art">{project.img ? <><img className="card-img" src={project.img} alt={`${project.title} — ${project.type} by Abrar Hashmi Studios`} width="1000" height="747" loading="lazy" /><span className="card-shade" /><span className="tag">{project.role}</span></> : <><span className="big display">{project.art}</span><span className="tag">{project.role}</span></>}</span>
       <span className="card-type">{project.type.toUpperCase()}</span>
       <span className="card-hover"><ArrowUpRight size={22} /></span>
     </button>
-    <button className="card-cap" onClick={() => onOpen(project)}><span className="card-num display">{String(index + 1).padStart(2, '0')}</span><span style={{ flex: 1, minWidth: 0 }}><h3>{project.title}</h3><span className="card-cat">{project.category}</span></span><ArrowUpRight size={20} /></button>
+    <button className="card-cap" onClick={() => onOpen(project)}><span className="card-num display">{String(index + 1).padStart(2, '0')}</span><span style={{ flex: 1, minWidth: 0 }}><span className="card-title">{project.title}</span><span className="card-cat">{project.category}</span></span><ArrowUpRight size={20} /></button>
   </motion.article>;
 }
 function Portfolio({ onProject }) {
@@ -176,12 +186,12 @@ function Recognition() {
   };
   return <section id="recognition" className="wrap recognition" data-swarm="Recognition">
     <Reveal><span className="eyebrow muted">Recognition &amp; Certificates</span><h2 className="display">THE WORK.<br /><span className="accent">THE PROOF.</span></h2><p>Work made with care, backed by real learning — not invented awards. These are the certificates on my profile. Hover a card to lift it, click it to pop it.</p><div className="cert-total"><span className="num display">3<span>+</span></span><span>COURSERA<br />CERTIFICATES</span></div></Reveal>
-    <div className="cert-tabs" role="group" aria-label="Choose certificate">{certificates.map((c, i) => <button key={c.id} type="button" className={active === i ? 'sel' : ''} onClick={() => pop(i)}>{c.org}</button>)}</div>
+    <div className="cert-tabs" role="group" aria-label="Choose certificate">{certificates.map((c, i) => <button key={c.id} type="button" className={active === i ? 'sel' : ''} aria-pressed={active === i} onClick={() => pop(i)}>{c.org}</button>)}</div>
     <div className="cert-stack" onMouseLeave={() => setActive(0)}>
       {certificates.map((c, i) => {
         const isActive = active === i;
         const isPopped = popped === i;
-        return <motion.button key={c.id} type="button" className="cert-card" aria-label={`${c.title} — ${c.org}`}
+        return <motion.article key={c.id} className="cert-card" tabIndex={0} aria-label={`${c.title} — ${c.org}`} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pop(i); } }}
           initial={{ opacity: 0, y: 48, rotate: 0 }}
           whileInView={{ opacity: 1, rotate: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -197,10 +207,10 @@ function Recognition() {
           onMouseEnter={() => setActive(i)}
           onFocus={() => setActive(i)}
           onClick={() => pop(i)}>
-          <span className="cert-badge"><img className="cert-logo" src={c.logo} alt={`${c.org} official logo, recoloured to the site theme`} />{c.org}</span>
-          <img className="cert-img" src={c.img} alt={`${c.title} certificate`} loading="lazy" />
+          <span className="cert-badge"><img className="cert-logo" src={c.logo} alt={`${c.org} official logo, recoloured to the site theme`} width="24" height="24" />{c.org}</span>
+          <img className="cert-img" src={c.img} alt={`${c.title} — ${c.org} Coursera certificate earned by Abrar Hashmi, July 2026`} width="1400" height="1082" loading="lazy" />
           <span className="cert-meta"><strong>{c.title}</strong><span>{c.org} · July 2026 · ID {c.id}</span><a href={c.verify} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Verify on Coursera <ExternalLink size={12} /></a></span>
-        </motion.button>;
+        </motion.article>;
       })}
     </div>
   </section>;
@@ -208,7 +218,7 @@ function Recognition() {
 function Process() {
   return <section id="process" className="wrap process-sec" data-swarm="Process">
     <Reveal><span className="eyebrow muted">From Idea to Final Frame</span><h2 className="display">FROM IDEA.<br /><span className="accent">TO FINAL FRAME.</span></h2><p>One clear workflow, whether it is a video, an AI film, a channel system or a website.</p></Reveal>
-    <div className="process-steps">{processSteps.map(([n, t, d]) => <Reveal key={n} className="step"><span className="n display">{n}</span><div><h4>{t}</h4><p>{d}</p></div></Reveal>)}</div>
+    <div className="process-steps">{processSteps.map(([n, t, d]) => <Reveal key={n} className="step"><span className="n display">{n}</span><div><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div>
   </section>;
 }
 function About() {
@@ -219,22 +229,29 @@ function About() {
       <Reveal className="panel"><h3>SERVICES</h3><div className="tags">{services.map(s => <span key={s}>{s}</span>)}</div><p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 18 }}>Services are remote. Contact me for pricing — no prices are invented here.</p></Reveal>
       <Reveal className="panel quote"><span className="mark display">&ldquo;</span><blockquote>From a vague idea<br />to a repeatable system —<br /><em>and visuals that feel cinematic.</em></blockquote><span className="hand">Abrar Hashmi</span><div className="quote-foot">LET&rsquo;S MAKE<br />THE NEXT FRAME COUNT.<span style={{ color: '#ff4255', fontSize: 26 }}> ✳</span></div></Reveal>
     </div>
-    <Reveal className="skills-full"><h3>SKILLS</h3><div className="skill-strips-full">{skillBanners.map(b => <figure key={b.title} className="skill-item"><img className="skill-strip" src={b.img} alt={b.title} loading="lazy" /></figure>)}</div></Reveal>
+    <Reveal className="skills-full"><h3>SKILLS</h3><div className="skill-strips-full">{skillBanners.map(b => <figure key={b.title} className="skill-item"><img className="skill-strip" src={b.img} alt={`${b.title} — skill of Abrar Hashmi`} width={b.w || 1400} height={b.h || 347} loading="lazy" /></figure>)}</div></Reveal>
   </section>;
 }
 function Roles() {
   return <section id="roles" className="wrap roles-sec" data-swarm="Roles">
-    <Reveal className="roles-full"><h3>ROLES</h3><div className="role-strip" role="list" aria-label="Roles">{roles.map(r => <button key={r.title} type="button" className="role-item" role="listitem" aria-label={r.title}><img src={r.img} alt={r.title} loading="lazy" /><span>{r.title}</span></button>)}</div></Reveal>
+    <Reveal className="roles-full"><h2>ROLES</h2><div className="role-strip" aria-label="Roles">{roles.map(r => <button key={r.title} type="button" className="role-item" aria-label={r.title}><img src={r.img} alt={`Abrar Hashmi as ${r.title}`} width="700" height="523" loading="lazy" /><span>{r.title}</span></button>)}</div></Reveal>
   </section>;
 }
 function Journey() {
   const [open, setOpen] = useState(0);
   return <section id="experience" className="wrap" data-swarm="Journey">
     <Reveal className="sec-head"><div><span className="eyebrow muted">03 / The Journey</span><h2>KEEP MOVING. KEEP CREATING<span className="accent">.</span></h2></div><a className="text-link" href={WHATSAPP} target="_blank" rel="noopener noreferrer">ASK FOR RESUME <ArrowUpRight size={18} /></a></Reveal>
-    <div className="journey-grid"><div>{experiences.map((job, i) => <Reveal className="exp" key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="exp-date">{job.date}</span><span><h3>{job.title}</h3><span className="exp-place">{job.place}</span></span>{open === i ? <Minus size={18} /> : <Plus size={18} />}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.text}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
+    <div className="journey-grid"><div>{experiences.map((job, i) => <Reveal className="exp" key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="exp-date">{job.date}</span><span><span className="exp-title">{job.title}</span><span className="exp-place">{job.place}</span></span>{open === i ? <Minus size={18} /> : <Plus size={18} />}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.text}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
     <Reveal className="side-panel"><p className="eyebrow muted">A FEW MILESTONES</p><h3 className="display">LITTLE WINS.<br /><span className="accent">BIG MEANING.</span></h3><ul>{certificates.map(c => <li key={c.title}>{c.title}<small>{c.org} · {c.year}</small></li>)}</ul></Reveal></div>
   </section>;
 }
+function Faq() {
+  return <section id="faq" className="wrap faq-sec" data-swarm="FAQ">
+    <Reveal className="sec-head"><div><span className="eyebrow muted">Questions &amp; Answers</span><h2>ABOUT ABRAR HASHMI<span className="accent">.</span></h2></div></Reveal>
+    <div className="faq-grid">{faqs.map(f => <Reveal key={f.q} className="panel faq-item"><h3>{f.q}</h3><p>{f.a}</p></Reveal>)}</div>
+  </section>;
+}
+
 function Contact({ onProject }) {
   const [sent, setSent] = useState(false);
   const send = e => {
@@ -247,7 +264,7 @@ function Contact({ onProject }) {
   return <section id="contact" className="wrap" data-swarm="Contact">
     <div className="contact-grid">
       <Reveal><span className="eyebrow muted">04 / Your Next Story</span><h2 className="display">LET&rsquo;S WORK<br />TOGETHER<span className="accent">.</span></h2><p>Have a story you want to bring to life?<br />Let&rsquo;s make something worth watching.</p><Magnetic href={WHATSAPP} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21} /></span>START A CONVERSATION</Magnetic></Reveal>
-      <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="./Asset/img/abrar-portrait-final.webp" alt="Abrar Hashmi" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
+      <Reveal className="reel-card" delay={0.2}><button onClick={() => onProject(projects[0])} aria-label="Open Abrar Hashmi Studios work"><div className="reel-box"><span className="top">ABRAR HASHMI®<span>STUDIO / SHOWCASE</span></span><img src="./Asset/img/abrar-portrait-700.webp" srcSet="./Asset/img/abrar-portrait-700.webp 700w, ./Asset/img/abrar-portrait-1100.webp 1100w" sizes="(max-width: 800px) 92vw, 42vw" alt="Abrar Hashmi, Founder of Abrar Hashmi Studios, in a black suit" width="1752" height="2336" loading="lazy" /><span className="title display">MAKE IT<br /><span>FEEL REAL.</span></span><span className="play-ring"><Play size={18} fill="currentColor" /></span></div><span className="reel-cap">PRESS TO OPEN THE STUDIO WORK.</span></button></Reveal>
     </div>
     <Reveal delay={0.1} className="social-section">
       <div className="social-head"><span className="eyebrow muted">Socials &amp; Stores</span><h3 className="display">FIND ME EVERYWHERE<span className="accent">.</span></h3></div>
@@ -256,7 +273,6 @@ function Contact({ onProject }) {
       <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmi_era</span><ArrowUpRight size={16} /></a>
       <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrarhashmiii</span><ArrowUpRight size={16} /></a>
       <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer"><Instagram /><span><small>INSTAGRAM</small>@abrar_xplore</span><ArrowUpRight size={16} /></a>
-      <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer"><Youtube /><span><small>YOUTUBE</small>@toxic_hashmi_editx</span><ArrowUpRight size={16} /></a>
       <a href="https://www.linkedin.com/in/abrar-hashmi-studios" target="_blank" rel="noopener noreferrer"><Linkedin /><span><small>LINKEDIN</small>Abrar Hashmi Studios</span><ArrowUpRight size={16} /></a>
       <a href="https://www.facebook.com/share/1FESNmmi7U/" target="_blank" rel="noopener noreferrer"><Facebook /><span><small>FACEBOOK</small>Abrar Hashmi</span><ArrowUpRight size={16} /></a>
       <a href="https://www.snapchat.com/add/abrarhashmi.me" target="_blank" rel="noopener noreferrer"><Ghost /><span><small>SNAPCHAT</small>@abrarhashmi.me</span><ArrowUpRight size={16} /></a>
@@ -282,7 +298,7 @@ function Dialog({ project, onClose }) {
   return <motion.div className="backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     <motion.div ref={ref} className="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabIndex={-1} initial={{ y: 45, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
       <div className="dialog-head"><span className="eyebrow accent">{project.category} · {project.type}</span><button className="icon-btn" onClick={onClose} aria-label="Close work"><X /></button></div>
-      <div className="dialog-art">{project.img ? <><img className="dialog-img" src={project.img} alt={project.title} /><span className="dialog-shade" /></> : <><span className="big display">{project.art}</span></>}</div>
+      <div className="dialog-art">{project.img ? <><img className="dialog-img" src={project.img} alt={`${project.title} — ${project.type} by Abrar Hashmi Studios`} width="1000" height="747" /><span className="dialog-shade" /></> : <><span className="big display">{project.art}</span></>}</div>
       <div className="dialog-body"><div><h2 id="dialog-title">{project.title}</h2><span className="accent" style={{ fontSize: 12 }}>{project.role}</span><p>{project.desc}</p></div>{project.link && <a className="outline-btn" href={project.link} target="_blank" rel="noopener noreferrer">Open original <ExternalLink size={15} /></a>}</div>
     </motion.div>
   </motion.div>;
@@ -332,7 +348,7 @@ const CURSOR_COLORS = ['#ff5d65', '#ffd166', '#7dd3fc', '#c4b5fd', '#86efac', '#
 const FRAME_SEL = '.card-open, .panel, .step, .exp, .cert-row, .cert-card, .role-item, .skill-item, .hero-portrait, .reel-box';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
-const PHASE_ORDER = ['Header', 'Hero', 'Selected Work', 'Process', 'About', 'Skills', 'Recognition', 'Roles', 'Journey', 'Contact', 'Footer'];
+const PHASE_ORDER = ['Header', 'Hero', 'Selected Work', 'Process', 'About', 'Skills', 'Recognition', 'Roles', 'Journey', 'FAQ', 'Contact', 'Footer'];
 // Renando's reveal ease, used for the black-screen intro.
 const VEIL_EASE = [0.25, 0.1, 0.35, 1];
 function phaseOf(el) {
@@ -733,13 +749,13 @@ function App() {
         <Recognition />
         <Roles />
         <Journey />
+        <Faq />
         <Contact onProject={setProject} />
       </main>
       <footer className="footer" data-swarm="Footer">
         <a className="wordmark" href="#home">ABRAR HASHMI<b>.</b></a>
         <span>© {new Date().getFullYear()} ABRAR HASHMI STUDIOS. EVERY FRAME HAS A PURPOSE.</span>
         <div className="socials">
-          <a href="https://youtube.com/@toxic_hashmi_editx" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={17} /></a>
           <a href="https://www.instagram.com/abrarhashmi_era/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrarhashmi_era"><Instagram size={17} /></a>
           <a href="https://www.instagram.com/abrarhashmiii" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrarhashmiii"><Instagram size={17} /></a>
           <a href="https://www.instagram.com/abrar_xplore" target="_blank" rel="noopener noreferrer" aria-label="Instagram @abrar_xplore"><Instagram size={17} /></a>
