@@ -66,10 +66,17 @@ PerplexityBot, meta-webindexer, Applebot) all HTTP 200 — no WAF/bot block.
 live 200, referenced from robots.txt.
 
 ## 6. Search engine submission status
-- Google Search Console domain verification + sitemap + request indexing:
-  **ACCOUNT ACCESS REQUIRED / IN PROGRESS** via separate browser task
-  (theteamhashmi@gmail.com, ola.cv DNS TXT). Not claimed verified/indexed.
-- Bing Webmaster import: same, in progress after GSC.
+- Google Search Console — **COMPLETED / VERIFIED** (13 Dec ~10:52 PKT):
+  domain property `sc-domain:abrarhashmi.cv` ownership auto-verified on
+  theteamhashmi@gmail.com; TXT record added at ola.cv `@` (existing A/CNAME
+  untouched); sitemap `https://abrarhashmi.cv/sitemap.xml` submitted,
+  Status **Success**, Discovered pages **1**; URL Inspection: homepage not
+  yet on Google; **Request Indexing done** (priority crawl queue).
+  Indexing itself NOT yet confirmed — submitted/requested only.
+- Bing Webmaster Tools — **COMPLETED** (13 Dec): signed in via Google
+  theteamhashmi@gmail.com; imported only abrarhashmi.cv from GSC
+  (abrarseries.cv unchecked); sitemap submitted successfully, **0 errors /
+  0 warnings**, Status **Processing**.
 - **IndexNow — COMPLETED + VERIFIED:** key file hosted at site root
   (`/tRr8xt8TiPb8TSEvtG20l0LKRyJBtRN3.txt`, live 200, exact key content);
   POST to `https://api.indexnow.org/indexnow` with homepage, sitemap,
@@ -164,8 +171,9 @@ spot-check set (ChatGPT/Perplexity/Gemini/Copilot) in the visibility file.
 No private LLM data claimed; model memory ≠ live discoverability.
 
 ## 17. Remaining blockers
-- **ACCOUNT ACCESS REQUIRED:** GSC + Bing verification/submission (in
-  progress separately) — indexation gate for everything else.
+- Indexation pending: GSC verified + sitemap Success + indexing requested,
+  Bing sitemap Processing — homepage not yet on Google at last check.
+  Monitor `site:abrarhashmi.cv` and GSC coverage.
 - **PENDING AUTHORIZATION:** Brave/Yandex, Behance/Contra/Medium/Clutch/
   Crunchbase profiles, FindGlocal correction, profile bio links, outreach.
 - **NOT AVAILABLE:** Wikidata, Google Business Profile, Bing Places
@@ -177,7 +185,7 @@ No private LLM data claimed; model memory ≠ live discoverability.
 - Individual Facebook page URLs still missing (7 cards share one link).
 
 ## 18. 90-day roadmap — COMPLETED as plan
-Days 1–7: GSC/Bing verified, sitemap submitted, indexing requested, Brave
+Days 1–7: GSC/Bing verified, sitemap submitted, indexing requested (done 13 Dec), Brave
 re-fetch, Yandex, profile bio links, FindGlocal correction; confirm
 `site:abrarhashmi.cv` returns homepage. Days 8–30: Behance/Contra/Medium/
 Peerlist profiles live with identical entity wording, Clutch free + real
