@@ -1,20 +1,76 @@
 # abrarhashmi.cv — official portfolio & CV of Abrar Hashmi, Founder of Abrar Hashmi Studios
+# Policy (13 Dec 2026): search, user-triggered fetch, training and social-preview
+# crawlers are all allowed — maximum discoverability. Owner may revisit training access.
 User-agent: *
 Allow: /
 
+# Search / index crawlers
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-Index
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# User-triggered fetchers (a person asked the assistant to read this page)
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+# Training / governance crawlers (allowed by owner preference for discoverability)
+User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
@@ -23,13 +79,29 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
 
 User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: MistralAI-Training
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Social / link preview
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
 Allow: /
 
 Sitemap: https://abrarhashmi.cv/sitemap.xml
